@@ -12,6 +12,7 @@ export class UsuarioComponent implements OnInit {
   private usuarioService = inject(UsuarioService);
 
   protected usuariosList = signal<Usuario[]>([]);
+  protected usuarioEncontrado = signal<Usuario | null>(null);
 
   ngOnInit(){
     this.cargaUsuarios();
@@ -22,5 +23,17 @@ export class UsuarioComponent implements OnInit {
       this.usuariosList.set(data);
       console.log(this.usuariosList);
     })
+  }
+
+  encontrarUsuario(idEnTexto: String){
+    const idNumero = Number(idEnTexto);
+
+    if (!idEnTexto || idNumero <= 0){
+      return;
+    }
+
+    this.usuarioService.getOneUsuario(idNumero).subscribe(data => {
+      this.usuarioEncontrado.set(data);
+    });
   }
 }

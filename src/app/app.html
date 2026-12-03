@@ -1,11 +1,10 @@
-<main class="main">
 
-<app-usuario-component></app-usuario-component>
-<app-empresa-component></app-empresa-component>
-<app-inventario-components></app-inventario-components>
-<app-maquina-components></app-maquina-components>
-<app-tienda-components></app-tienda-components>
-<app-asignacion-components></app-asignacion-components>
-<app-corte-components></app-corte-components>
-<app-entrada-components></app-entrada-components>
+
+<main class="main">
+    <nav>
+        <a routerLink="/mostrarUsuarios">Mostrar usuarios</a> <br>
+        <a routerLink="">Home</a>
+    </nav>
+    <router-outlet></router-outlet>
+
 </main>

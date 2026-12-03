@@ -1,14 +1,28 @@
 <div>
-    <h2>Usuarios del sistema</h2>
-    
-    <ul>
-        @for (usuario of usuariosList(); track usuario.id){
-            <li>
-                <strong>Username: </strong> {{ usuario.username }} <br>
-                <strong>Nombre: </strong> {{ usuario.nombre }} {{ usuario.apellidoPaterno }} <br>
-                <strong>Rol: </strong> {{ usuario.rol }} <br>
-                <hr>
-            </li>
+    <div>
+        <h2>Buscar usuario</h2>
+
+        <input #buscarUnUsuario type="number" min="1" placeholder="ID de Usuario">
+        <button type="button" (click)="encontrarUsuario(buscarUnUsuario.value)">Buscar</button>
+
+        @if (usuarioEncontrado(); as usuario) {
+            <div>
+                <p><strong>Username: </strong> {{usuario.username}}</p>
+            </div>
         }
-    </ul>
+
+    </div>
+    <div>
+        <h2>Usuarios del sistema</h2>
+        <ul>
+            @for (usuario of usuariosList(); track usuario.id){
+                <li>
+                    <strong>Username: </strong> {{ usuario.username }} <br>
+                    <strong>Nombre: </strong> {{ usuario.nombre }} {{ usuario.apellidoPaterno }} <br>
+                    <strong>Rol: </strong> {{ usuario.rol }} <br>
+                    <hr>
+                </li>
+            }
+        </ul>
+    </div>
 </div>

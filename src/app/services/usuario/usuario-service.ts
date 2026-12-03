@@ -9,4 +9,8 @@ export class UsuarioService {
     getUsuarios(){
         return this.http.get<Usuario[]>('http://localhost:8080/api/usuarios');
     }
+
+    getOneUsuario(id: number){
+        return this.http.get<Usuario>(`http://localhost:8080/api/usuarios/${id}`)
+    }
 }
